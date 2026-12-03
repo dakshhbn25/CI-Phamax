@@ -1,8 +1,16 @@
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
 from firecrawl import FirecrawlApp
 from pydantic import BaseModel, Field
 from typing import List, Optional
 
-app = FirecrawlApp(api_key="fc-cf6936158991490da9c21a140fb9164c")
+load_dotenv(Path(__file__).resolve().parent / ".env")
+api_key = os.environ.get("FIRECRAWL_API_KEY")
+if not api_key:
+    raise SystemExit("FIRECRAWL_API_KEY is missing: add it to the .env file in the project root.")
+app = FirecrawlApp(api_key=api_key)
 
 
 class Experience(BaseModel):
